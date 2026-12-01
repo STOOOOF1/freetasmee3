@@ -10,8 +10,28 @@ android {
         applicationId "io.github.stoooof1.tilawa"
         minSdk 26
         targetSdk 35
-        versionCode 1
+        versionCode((System.getenv("TILAWA_VERSION_CODE") ?: "1") as Integer)
         versionName "1.0.0"
+    }
+
+    def keystorePath = System.getenv("TILAWA_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("TILAWA_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("TILAWA_KEY_ALIAS")
+                keyPassword System.getenv("TILAWA_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir("generated/tilawaAssets"))
