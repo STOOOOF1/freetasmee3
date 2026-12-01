@@ -1,0 +1,51 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "io.github.stoooof1.tilawa"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "io.github.stoooof1.tilawa"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir("generated/tilawaAssets"))
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def ui = rootProject.file("ui")
+def uiDist = new File(ui, "dist")
+def buildUi = tasks.register("buildTilawaUi", Exec) {
+    workingDir ui
+    inputs.files(fileTree(ui) {
+        include "index.html", "vite.config.mjs", "package.json", "package-lock.json", "src/**", "scripts/**", "public/**"
+        exclude "public/engine/**", "public/ort/**", "public/tilawa-NOTICE.txt", "public/tilawa-LICENSE.txt"
+    })
+    inputs.files(rootProject.file("NOTICE.md"), rootProject.file("LICENSE"))
+    outputs.dir(uiDist)
+    def npm = org.gradle.internal.os.OperatingSystem.current().isWindows() ? "npm.cmd" : "npm"
+    commandLine npm, "run", "android:build"
+}
+def installUi = tasks.register("installTilawaDependencies", Exec) {
+    workingDir ui
+    inputs.files(new File(ui, "package.json"), new File(ui, "package-lock.json"))
+    outputs.dir(new File(ui, "node_modules"))
+    def npm = org.gradle.internal.os.OperatingSystem.current().isWindows() ? "npm.cmd" : "npm"
+    commandLine npm, "ci", "--no-audit", "--no-fund"
+}
+buildUi.configure { dependsOn installUi }
+def syncUi = tasks.register("syncTilawaUi", Sync) {
+    dependsOn buildUi
+    from uiDist
+    into layout.buildDirectory.dir("generated/tilawaAssets")
+}
+tasks.named("preBuild").configure { dependsOn syncUi }

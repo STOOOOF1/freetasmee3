@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+ui/node_modules/
+ui/dist/
+ui/.engine-cache/
+*.iml
+ui/public/engine/
+ui/public/ort/
+ui/public/tilawa-NOTICE.txt
+ui/public/tilawa-LICENSE.txt

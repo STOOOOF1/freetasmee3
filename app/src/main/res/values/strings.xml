@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">تلاوة</string>
+    <string name="webview_unavailable">يتطلب تطبيق تلاوة إصدارًا حديثًا من Android System WebView.</string>
+    <style name="TilawaTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#39B985</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

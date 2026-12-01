@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="color-scheme" content="light dark">
+    <title>تلاوة</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span> تلاوة</div>
+        <button class="icon-button theme-button" id="theme-open" aria-label="مظهر التطبيق" type="button"><span class="theme-icon" aria-hidden="true"></span></button>
+      </header>
+
+      <main class="stage">
+        <section id="home" class="scene home">
+          <div class="home-inner">
+            <div class="emblem" aria-hidden="true"><span class="emblem-center">ت</span></div>
+            <h1>التسميع</h1>
+            <p class="intro">سمّع من حفظك وتابع ما تقرؤه كلمةً بكلمة.</p>
+          </div>
+        </section>
+
+        <section id="reading" class="scene reading" aria-label="التسميع المباشر" hidden>
+          <div class="reading-top">
+            <span id="reading-surah"></span>
+            <span class="listening"><i aria-hidden="true"></i><span id="listening-label">يستمع الآن</span></span>
+          </div>
+          <div id="transcript-scroll" class="transcript-scroll">
+            <p id="reading-empty" class="reading-empty" role="status">ابدأ التلاوة وسيظهر ما تقرؤه هنا.</p>
+            <div id="transcript" class="transcript" aria-live="off"></div>
+          </div>
+        </section>
+
+        <section id="result" class="scene result" aria-labelledby="result-title" hidden>
+          <div class="result-inner">
+            <div class="result-mark" aria-hidden="true"><span></span></div>
+            <h1 id="result-title" tabindex="-1">تقييم التلاوة</h1>
+            <p id="result-summary" class="intro"></p>
+            <dl class="stats">
+              <div><dt>الآيات المتابَعة</dt><dd id="ayah-stat">٠</dd></div>
+              <div><dt>أخطاء الحفظ المؤكدة</dt><dd id="error-stat">٠</dd></div>
+              <div><dt>التصحيحات الذاتية</dt><dd id="resolved-stat">٠</dd></div>
+            </dl>
+            <p class="result-note">التقييم لأخطاء الحفظ في الجزء الذي تعرّف عليه التطبيق.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="actions">
+        <p id="message" class="message" role="status" hidden></p>
+        <p id="alert-message" class="sr-only" role="alert"></p>
+        <button class="passage-button" id="passage-open" type="button">
+          <span class="book-icon" aria-hidden="true"></span>
+          <span class="passage-copy"><small>نطاق التسميع</small><strong id="passage-label">تسميع حر</strong></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <button id="primary" class="primary" type="button">
+          <span id="primary-icon" class="mic-icon" aria-hidden="true"></span>
+          <span id="primary-label">ابدأ التسميع</span>
+        </button>
+        <p class="privacy" id="privacy"><span class="lock-icon" aria-hidden="true"></span> على جهازك فقط، دون حفظ الجلسة</p>
+      </footer>
+    </div>
+    <div class="warning" id="warning" aria-hidden="true"></div>
+
+    <dialog id="theme-dialog" aria-labelledby="theme-title">
+      <div class="sheet">
+        <header class="sheet-header">
+          <h2 id="theme-title">مظهر التطبيق</h2>
+          <button type="button" class="icon-button close-button" aria-label="إغلاق" data-close></button>
+        </header>
+        <fieldset class="themes">
+          <legend class="sr-only">نمط الألوان</legend>
+          <label><input type="radio" name="theme" value="auto" checked> حسب الجهاز</label>
+          <label><input type="radio" name="theme" value="dark"> خلفية سوداء وآيات بيضاء</label>
+          <label><input type="radio" name="theme" value="light"> خلفية بيضاء وآيات خضراء</label>
+        </fieldset>
+      </div>
+    </dialog>
+
+    <dialog id="passage-dialog" aria-labelledby="passage-title">
+      <div class="sheet">
+        <header class="sheet-header">
+          <h2 id="passage-title">نطاق التسميع</h2>
+          <button type="button" class="icon-button close-button" aria-label="إغلاق" data-close></button>
+        </header>
+        <button type="button" class="control" id="free-passage">تسميع حر من أي موضع</button>
+        <form id="passage-form">
+          <label for="surah-select">السورة</label>
+          <select id="surah-select"></select>
+          <div class="range">
+            <label>من الآية<select id="from-select"></select></label>
+            <label>إلى الآية<select id="to-select"></select></label>
+          </div>
+          <button type="submit" class="primary">اختيار المقطع</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

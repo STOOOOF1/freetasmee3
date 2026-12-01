@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("/plex-arabic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("/plex-arabic-bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("/amiri-quran.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #fff;
+  --ink: #18271f;
+  --ayah: #116043;
+  --muted: #4e6358;
+  --surface: #f0f6f2;
+  --line: #dbe8df;
+  --mint: #176348;
+  --button: #155e43;
+  --button-ink: #fff;
+  --wash: #dbefe4;
+  color-scheme: light;
+  font-family: "Plex Arabic", system-ui, sans-serif;
+}
+:root[data-palette="dark"] {
+  --bg: #000;
+  --ink: #f0f5f1;
+  --ayah: #fff;
+  --muted: #a0b5a9;
+  --surface: #101a15;
+  --line: #243a2e;
+  --mint: #87dfb6;
+  --button: #85dfb5;
+  --button-ink: #082618;
+  --wash: #12271e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; width: 100%; height: 100%; }
+body { background: var(--bg); color: var(--ink); overflow: hidden; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .65; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+h1, h2, p, dd, dl { margin: 0; }
+.app {
+  height: 100%;
+  width: min(100%, 740px);
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: max(var(--inset-top, 0px), env(safe-area-inset-top))
+    max(22px, calc(var(--inset-right, 0px) + 12px))
+    max(var(--inset-bottom, 0px), env(safe-area-inset-bottom))
+    max(22px, calc(var(--inset-left, 0px) + 12px));
+}
+.top { min-height: 68px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; letter-spacing: -.4px; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--surface); color: var(--mint); }
+.brand-mark i { display: block; width: 11px; height: 11px; border: 1.5px solid; transform: rotate(45deg); position: relative; }
+.brand-mark i::after { content: ""; position: absolute; inset: 2px; background: currentColor; }
+.icon-button {
+  display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--mint);
+}
+.theme-icon { width: 18px; height: 18px; border-radius: 50%; border: 1.6px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.stage { min-height: 0; display: grid; }
+.scene { min-width: 0; min-height: 0; }
+.home, .result { display: grid; align-items: center; justify-items: center; overflow: auto; }
+.home-inner, .result-inner { text-align: center; width: min(100%, 440px); padding: 24px 0; }
+.home h1 { font-size: clamp(38px, 9vw, 54px); line-height: 1.25; font-weight: 700; margin: 23px 0 9px; }
+.intro { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 29ch; margin-inline: auto; }
+.emblem { position: relative; display: grid; place-items: center; margin: 6px auto 0; width: 130px; height: 130px; color: var(--mint); }
+.emblem::before, .emblem::after { content: ""; position: absolute; border: 1px solid var(--line); width: 100px; height: 100px; border-radius: 20px; }
+.emblem::after { transform: rotate(45deg); background: var(--wash); opacity: .64; }
+.emblem-center {
+  position: relative; z-index: 1; width: 83px; height: 83px; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--bg); font: 52px/73px "Amiri Quran", serif;
+}
+.actions { padding: 14px 0 12px; display: grid; gap: 11px; }
+.passage-button {
+  border: 1px solid var(--line); border-radius: 17px; background: var(--surface);
+  display: flex; align-items: center; gap: 13px; min-height: 67px; padding: 10px 15px; text-align: start;
+}
+.passage-copy { flex: 1; display: grid; }
+.passage-copy small { color: var(--muted); font-size: 12px; }
+.passage-copy strong { font-size: 16px; line-height: 1.45; }
+.book-icon { width: 19px; height: 16px; border: 1.5px solid var(--mint); border-radius: 2px 2px 4px 4px; position: relative; }
+.book-icon::after { content: ""; position: absolute; top: 1px; bottom: 1px; left: calc(50% - .6px); border-left: 1.3px solid var(--mint); }
+.chevron { width: 8px; height: 8px; border-left: 1.5px solid var(--mint); border-bottom: 1.5px solid var(--mint); transform: rotate(45deg); }
+.primary {
+  border: 1px solid transparent; border-radius: 17px; min-height: 57px; padding: 10px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 11px;
+  width: 100%; background: var(--button); color: var(--button-ink); font-size: 18px; font-weight: 700;
+}
+.primary[data-mode="stop"] { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.mic-icon, .stop-icon, .repeat-icon { width: 12px; height: 12px; position: relative; display: block; }
+.mic-icon { width: 10px; height: 16px; border: 1.5px solid; border-radius: 5px; margin-bottom: 5px; }
+.mic-icon::before { content: ""; position: absolute; bottom: -4px; left: -4px; right: -4px; height: 9px; border: 1.5px solid; border-top: 0; border-radius: 0 0 8px 8px; }
+.mic-icon::after { content: ""; position: absolute; height: 4px; bottom: -7px; left: 50%; border-left: 1.5px solid; }
+.stop-icon { border-radius: 2px; background: currentColor; }
+.repeat-icon { border: 1.5px solid; border-right-color: transparent; border-radius: 50%; }
+.repeat-icon::after { content: ""; position: absolute; top: -2px; right: -3px; border: 4px solid transparent; border-bottom-color: currentColor; transform: rotate(40deg); }
+.privacy { display: flex; gap: 7px; justify-content: center; align-items: center; font-size: 12px; color: var(--muted); min-height: 22px; }
+.lock-icon { position: relative; width: 10px; height: 8px; border: 1px solid; border-radius: 2px; margin-top: 4px; }
+.lock-icon::before { content: ""; position: absolute; left: 1px; right: 1px; bottom: 100%; height: 5px; border: 1px solid; border-bottom: 0; border-radius: 5px 5px 0 0; }
+.message { color: var(--muted); text-align: center; padding: 0 5px; font-size: 14px; }
+.message[data-error="true"] { color: #b22e3e; }
+:root[data-palette="dark"] .message[data-error="true"] { color: #ff9da5; }
+.reading { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.reading-top { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+.listening { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; margin-inline-start: auto; }
+.listening i { width: 7px; height: 7px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 0 4px var(--wash); }
+.transcript-scroll { overflow: auto; overscroll-behavior: contain; padding: 8px 1px 18px; scrollbar-color: var(--line) transparent; display: flex; flex-direction: column; }
+.reading-empty { color: var(--muted); font-size: 16px; text-align: center; margin: auto; }
+.transcript { width: 100%; margin-block: auto; }
+.verse { color: var(--ayah); font: clamp(26px, 7vw, 41px)/2.03 "Amiri Quran", "Noto Naskh Arabic", serif; overflow-wrap: anywhere; }
+.verse + .verse { margin-top: 4px; }
+.ayah-number { color: var(--mint); display: inline-block; font: .47em/1.45 "Plex Arabic", sans-serif; border: 1px solid var(--line); min-width: 1.5em; text-align: center; border-radius: 50%; vertical-align: middle; margin-inline-start: .25em; }
+.surah-divider { margin-block: 18px 6px; color: var(--muted); font-size: 14px; }
+.warning {
+  position: fixed; inset: 0; pointer-events: none; background: #e53d4b; opacity: 0; z-index: 8;
+  transition: opacity 420ms ease-out;
+}
+.warning.active { opacity: .23; transition-duration: 80ms; }
+.result-mark { margin: 0 auto 11px; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: var(--wash); color: var(--mint); }
+.result-mark span { width: 21px; height: 12px; border-left: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(-45deg); }
+.result h1 { font-size: clamp(28px, 7vw, 44px); margin-block-end: 6px; }
+.stats { margin-top: 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); text-align: start; }
+.stats div { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; min-height: 51px; }
+.stats div + div { border-top: 1px solid var(--line); }
+.stats dd { color: var(--mint); font-size: 24px; font-weight: 700; }
+.result-note { margin-top: 11px; font-size: 12px; color: var(--muted); }
+dialog {
+  width: min(calc(100% - 24px), 460px); margin: auto auto max(calc(var(--inset-bottom, 0px) + 10px), 18px);
+  padding: 0; border: 1px solid var(--line); border-radius: 23px; color: var(--ink); background: var(--bg);
+  max-height: calc(100% - var(--inset-top, 0px) - var(--inset-bottom, 0px) - 22px);
+}
+dialog::backdrop { background: #07130eb3; }
+.sheet { padding: 18px; }
+.sheet-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+.sheet h2 { font-size: 24px; }
+.close-button::before, .close-button::after { content: ""; position: absolute; width: 16px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+.close-button::after { transform: rotate(-45deg); }
+.themes { display: grid; gap: 8px; padding: 0; margin: 0; border: 0; }
+.themes label, .control, select { min-height: 50px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+.themes label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.themes input { accent-color: var(--mint); width: 19px; height: 19px; }
+.control, select { width: 100%; text-align: start; }
+#passage-form { display: grid; gap: 8px; margin-top: 17px; border-top: 1px solid var(--line); padding-top: 12px; }
+.range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
+.range label { display: grid; gap: 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-height: 570px) {
+  .top { min-height: 53px; }
+  .emblem { width: 87px; height: 87px; }
+  .emblem::before, .emblem::after { width: 66px; height: 66px; border-radius: 13px; }
+  .emblem-center { width: 57px; height: 57px; font-size: 35px; line-height: 50px; }
+  .home h1 { margin-top: 12px; }
+  .actions { padding-block: 7px; gap: 6px; }
+  .passage-button, .primary { min-height: 51px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .warning, .warning.active { transition: none; }
+}
