@@ -6,10 +6,10 @@ import { fileURLToPath } from "node:url";
 const ui = fileURLToPath(new URL("../", import.meta.url));
 const cache = resolve(ui, ".engine-cache");
 const publicDir = resolve(ui, "public");
-const model = "models/tilawa-v2-lite-c16-l128-int8/1/model.onnx";
+const model = "models/tilawa-v2-full-c16-l128-int8/1/model.onnx";
 const reference = "reference/ref-v3.json";
 const assets = {
-  [model]: "46a9eb19dd20174dd7236364202f98d6f35027c6aba9e1c550d4ad69f34557af",
+  [model]: "755f72bd74d7a1867823ad1a5849c04439454a0fbf571713a49168a01c157f8a",
   [reference]: "e99a307aec4fd5d5d5bf8f3ad0d9dcb7f6f92c92f3e98c56a0ece874482d1c37"
 };
 

@@ -16,7 +16,7 @@
 ./gradlew assembleDebug
 ```
 
-تُنزِّل مهمة البناء نموذج Tilawa Lite v2 ومرجع الكلمات وتتحقق من بصمتي SHA-256 قبل تضمينهما. يلزم الاتصال بالإنترنت أثناء تجهيز البناء. تجد ملف التثبيت في `app/build/outputs/apk/debug/app-debug.apk`.
+تُنزِّل مهمة البناء نموذج Tilawa Full v2، وهو الأدق بين نماذج Tilawa، ومرجع الكلمات وتتحقق من بصمتي SHA-256 قبل تضمينهما. يلزم الاتصال بالإنترنت أثناء تجهيز البناء. تجد ملف التثبيت في `app/build/outputs/apk/debug/app-debug.apk`.
 
 ```sh
 npm --prefix ui test
@@ -25,6 +25,6 @@ npm --prefix ui test
 
 ## المصادر
 
-- محرك [Tilawa](https://github.com/yazinsai/tilawa) عبر `@tilawa/core`‏ 2.0.1. النموذج Lite v2 بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). تفاصيل نسب الموارد في [NOTICE.md](NOTICE.md).
+- محرك [Tilawa](https://github.com/yazinsai/tilawa) عبر `@tilawa/core`‏ 2.0.1. النموذج Full v2 بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). تفاصيل نسب الموارد في [NOTICE.md](NOTICE.md).
 - النص العثماني من [مشروع تنزيل](https://tanzil.net/)، كما يوزّعه مستودع Tilawa في [هذا الإصدار](https://github.com/yazinsai/tilawa/tree/175f8f4d821ecf7e33649a7ede4ede5b67647247). [إشعار النص](ui/public/tanzil-NOTICE.txt).
 - خطا Amiri Quran وIBM Plex Sans Arabic بترخيص OFL. تراخيص الخطوط وONNX Runtime مضمّنة مع التطبيق.

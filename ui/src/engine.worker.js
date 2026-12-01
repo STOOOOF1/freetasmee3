@@ -9,7 +9,7 @@ async function handle({ type, passage, sampleRate, samples, base }) {
     case "load": {
       const storage = { get: async () => null, put: async () => {}, delete: async () => {}, keys: async () => [] };
       engine = await createTilawa({
-        tier: "lite",
+        tier: "full",
         threads: 1,
         assetBase: new URL("engine/", base).href,
         wasmPaths: new URL("ort/", base).href,

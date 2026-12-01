@@ -146,7 +146,7 @@ function onEvent(active, event) {
           active.rendered.get(verseKey(event.location))?.get(offset)?.remove();
         }
       }
-      alertMistake(active);
+      alertMistake(active, event.errorClass);
     }
     return;
   }
@@ -219,31 +219,47 @@ function appendWord(active, { entry, slot, word }) {
   }
 }
 
-function alertMistake(active) {
+const mistakeLabels = {
+  wrong_word: "كلمة خاطئة",
+  omitted_word: "كلمة ناقصة",
+  added_word: "كلمة زائدة",
+  skipped_passage: "تجاوزت مقطعًا"
+};
+
+function alertMistake(active, errorClass) {
   const warning = el("warning");
+  const label = mistakeLabels[errorClass] ?? "خطأ في الحفظ";
+  el("warning-text").textContent = label;
+  warning.classList.remove("active");
+  void warning.offsetWidth; // restart the flash when mistakes come back to back
   warning.classList.add("active");
-  el("alert-message").textContent = "انتبه، خطأ في الحفظ.";
+  el("alert-message").textContent = `خطأ: ${label}`;
   clearTimeout(warningTimer);
   warningTimer = setTimeout(() => {
     warning.classList.remove("active");
     el("alert-message").textContent = "";
-  }, 460);
+  }, 1400);
+  navigator.vibrate?.([120, 60, 120]);
 
   const context = active.context;
   if (!context || context.state !== "running") return;
   const now = context.currentTime;
-  if (now - active.lastTone < 0.28) return;
+  if (now - active.lastTone < 0.4) return;
   active.lastTone = now;
-  const tone = context.createOscillator();
-  const gain = context.createGain();
-  tone.frequency.setValueAtTime(600, now);
-  tone.frequency.exponentialRampToValueAtTime(390, now + 0.13);
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(0.13, now + 0.016);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-  tone.connect(gain).connect(context.destination);
-  tone.start(now);
-  tone.stop(now + 0.18);
+  // Two short descending beeps, loud enough to hear over one's own recitation.
+  for (const at of [now, now + 0.2]) {
+    const tone = context.createOscillator();
+    const gain = context.createGain();
+    tone.type = "square";
+    tone.frequency.setValueAtTime(880, at);
+    tone.frequency.exponentialRampToValueAtTime(520, at + 0.14);
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(0.32, at + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+    tone.connect(gain).connect(context.destination);
+    tone.start(at);
+    tone.stop(at + 0.17);
+  }
 }
 
 function stopInput(active) {

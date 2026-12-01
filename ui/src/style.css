@@ -126,10 +126,15 @@ h1, h2, p, dd, dl { margin: 0; }
 .ayah-number { color: var(--mint); display: inline-block; font: .47em/1.45 "Plex Arabic", sans-serif; border: 1px solid var(--line); min-width: 1.5em; text-align: center; border-radius: 50%; vertical-align: middle; margin-inline-start: .25em; }
 .surah-divider { margin-block: 18px 6px; color: var(--muted); font-size: 14px; }
 .warning {
-  position: fixed; inset: 0; pointer-events: none; background: #e53d4b; opacity: 0; z-index: 8;
-  transition: opacity 420ms ease-out;
+  position: fixed; inset: 0; pointer-events: none; background: rgb(229 61 75 / .5); opacity: 0; z-index: 8;
+  transition: opacity 500ms ease-out;
+  display: grid; place-items: center;
 }
-.warning.active { opacity: .23; transition-duration: 80ms; }
+.warning.active { opacity: 1; transition-duration: 40ms; }
+.warning-text {
+  margin: 0; padding: 14px 26px; border-radius: 16px; background: #b3121f; color: #fff;
+  font: 700 clamp(26px, 8vw, 44px)/1.3 "Plex Arabic", sans-serif; box-shadow: 0 8px 30px rgb(0 0 0 / .35);
+}
 .result-mark { margin: 0 auto 11px; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: var(--wash); color: var(--mint); }
 .result-mark span { width: 21px; height: 12px; border-left: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(-45deg); }
 .result h1 { font-size: clamp(28px, 7vw, 44px); margin-block-end: 6px; }
