@@ -2,7 +2,7 @@ name: Build and publish APK
 
 on:
   push:
-    branches: [main, ccr-c66bd27d-kiu20s]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
