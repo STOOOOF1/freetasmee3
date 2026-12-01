@@ -1,6 +1,7 @@
 package io.github.stoooof1.tilawa;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -79,6 +80,8 @@ public final class MainActivity extends Activity {
         }
     }
 
+    // The WebView runs only the packaged UI. All navigation and network requests are blocked.
+    @SuppressLint("SetJavaScriptEnabled")
     private void makeWebView() {
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
