@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>Responsive layout check</title><style>body{background:#303745;color:white}iframe{border:0;position:absolute;left:0;top:56px}button{font-size:17px;padding:8px}</style></head><body>
+<button data-w="390" data-h="844">Phone 390</button>
+<button data-w="844" data-h="390">Phone landscape</button>
+<button data-w="1024" data-h="768">iPad</button>
+<button data-w="768" data-h="1024">Portrait tablet</button>
+<iframe src="../" width="390" height="844"></iframe>
+<script>const frame=document.querySelector('iframe');document.querySelectorAll('button').forEach(b=>b.onclick=()=>{frame.width=b.dataset.w;frame.height=b.dataset.h})</script></body></html>
